@@ -1,0 +1,277 @@
+{
+    "meta": {
+        "language": "English",
+        "code": "en",
+        "flag": "🇬🇧"
+    },
+    "nav": {
+        "dashboard": "Dashboard",
+        "discreteMath": "Discrete Math",
+        "numerics": "Numerics",
+        "optimization": "Optimization",
+        "exercises": "Exercises",
+        "flashcards": "Cards",
+        "quiz": "Quiz",
+        "kktTrainer": "KKT Trainer",
+        "formulas": "Formulas",
+        "havelHakimi": "Havel-Hakimi",
+        "mindmap": "Mindmap",
+        "settings": "Settings"
+    },
+    "hero": {
+        "title": "Algorithmic Mathematics",
+        "subtitle": "Interactive Learning Platform for Computer Science & Mathematics",
+        "description": "Interactive exercises, visualizations and step-by-step solutions for your exam preparation."
+    },
+    "stats": {
+        "topics": "Topics",
+        "exercises": "Exercises",
+        "streak": "Day Streak"
+    },
+    "sections": {
+        "learningAreas": "Learning Areas",
+        "allCards": "All Cards"
+    },
+    "cards": {
+        "discreteMath": {
+            "title": "Discrete Mathematics",
+            "description": "Graph theory, combinatorics, tree structures"
+        },
+        "numerics": {
+            "title": "Numerics",
+            "description": "Gaussian elimination, LU decomposition, Cholesky, condition"
+        },
+        "optimization": {
+            "title": "Optimization",
+            "description": "KKT conditions & Lagrange multipliers"
+        },
+        "exercises": {
+            "title": "Exercise Bank",
+            "description": "Exam exercises with solutions"
+        },
+        "flashcards": {
+            "title": "Flashcards",
+            "description": "Flip formulas & rules"
+        },
+        "quiz": {
+            "title": "Quiz",
+            "description": "Test multiple choice"
+        },
+        "interactiveSimulations": {
+            "title": "Interactive Simulations",
+            "description": "Algorithms step-by-step"
+        },
+        "mediaLibrary": {
+            "title": "Media Library",
+            "description": "Video tutorials & animations"
+        },
+        "kktTrainer": {
+            "title": "KKT Trainer",
+            "description": "Interactive KKT conditions quiz"
+        },
+        "formulas": {
+            "title": "Formula Collection",
+            "description": "All important formulas at a glance"
+        },
+        "havelHakimi": {
+            "title": "Havel-Hakimi",
+            "description": "Check graphic sequences"
+        },
+        "mindmap": {
+            "title": "Mindmap",
+            "description": "Explore topics visually"
+        },
+        "matrixTrainer": {
+            "title": "Matrix Trainer",
+            "description": "LU/R, Cholesky, Determinant"
+        },
+        "trainingMode": {
+            "title": "Training Mode",
+            "description": "Training + Simulations + Tools"
+        },
+        "settings": {
+            "title": "Settings",
+            "description": "Theme, font size, reset"
+        }
+    },
+    "tags": {
+        "induction": "Induction",
+        "probability": "Probability",
+        "relations": "Relations",
+        "graphs": "Graphs",
+        "trees": "Trees",
+        "matching": "Matching",
+        "numerics": "Numerics",
+        "optimization": "Optimization",
+        "allTopics": "All Topics"
+    },
+    "training": {
+        "title": "Training Mode",
+        "yourExam": "Your Exam",
+        "examLevel": "Exam Level",
+        "duration": "Duration (Min)",
+        "targetPoints": "Target Points",
+        "status": "Status",
+        "pointsNeeded": "Points still needed",
+        "points": "Points",
+        "strategyTips": "Learning Strategy Tips",
+        "timeManagement": "Time Management in the Exam",
+        "quickAccess": "Quick Access",
+        "startSimulation": "Start Exam Simulation",
+        "simulations": "Simulations",
+        "tools": "Tools"
+    },
+    "trainingTips": {
+        "tip1": "Start with topics you already understand – build confidence",
+        "tip2": "Work on weaker areas with step-by-step solutions",
+        "tip3": "Use flashcards for formulas and definitions",
+        "tip4": "Take regular breaks (Pomodoro: 25 min work, 5 min break)",
+        "tip5": "Solve exercises first on your own before checking the solution"
+    },
+    "examTips": {
+        "tip1": "First 5 min: Skim all exercises, assess difficulty",
+        "tip2": "Easy exercises first: Secure points, build confidence",
+        "tip3": "5-minute rule: If stuck on an exercise, write down partial result and move on",
+        "tip4": "Last 10 min: Quickly review all answers"
+    },
+    "buttons": {
+        "back": "← Back",
+        "next": "Next →",
+        "start": "Start",
+        "stop": "Stop",
+        "reset": "Reset",
+        "save": "Save",
+        "cancel": "Cancel",
+        "showSolution": "Show Solution",
+        "hint": "Hint",
+        "solved": "Solved",
+        "shuffle": "Shuffle",
+        "knew": "Knew it!",
+        "repeat": "Learn again",
+        "randomExercise": "Random Exercise",
+        "examSimulation": "Exam Simulation",
+        "startQuiz": "Start Quiz",
+        "startLearning": "Start Learning"
+    },
+    "flashcards": {
+        "title": "Flashcards",
+        "cards": "Cards",
+        "knew": "Knew ✓",
+        "repeat": "Again ✗",
+        "clickToFlip": "Click to flip",
+        "roundComplete": "Round complete!",
+        "repeatWrong": "Repeat wrong ones",
+        "newRound": "New round"
+    },
+    "quiz": {
+        "title": "Quiz",
+        "topic": "Topic",
+        "count": "Count",
+        "questions": "Questions",
+        "allTopics": "All Topics",
+        "score": "Score",
+        "correct": "Correct!",
+        "wrong": "Wrong. Correct answer:",
+        "finished": "Quiz finished!",
+        "excellent": "Excellent! You're ready!",
+        "good": "Well done! A bit more practice!",
+        "okay": "OK, but review the topics again.",
+        "needMore": "More learning needed. Try the flashcards!"
+    },
+    "exercises": {
+        "title": "Exercise Bank",
+        "topic": "Topic",
+        "difficulty": "Difficulty",
+        "all": "All",
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "Hard",
+        "tasks": "Exercises",
+        "solved": "Solved",
+        "streak": "Streak",
+        "noResults": "No exercises found.",
+        "hintShown": "Hint shown!",
+        "markedSolved": "Marked as solved!",
+        "alreadySolved": "Already solved!",
+        "solution": "Solution",
+        "step": "Step",
+        "result": "Result",
+        "learningHelp": "Learning Help",
+        "formulas": "Important Formulas",
+        "rules": "Key Rules",
+        "mistakes": "Common Mistakes",
+        "related": "Related",
+        "backToList": "Back to list",
+        "nextExercise": "Next exercise"
+    },
+    "simulation": {
+        "title": "Exam Simulation",
+        "task": "Task",
+        "of": "of",
+        "previous": "← Previous",
+        "next": "Next →",
+        "end": "End Simulation",
+        "finished": "Simulation finished",
+        "tasksCompleted": "Tasks completed",
+        "topics": "Topics",
+        "backToBank": "Back to Exercise Bank",
+        "yourSolution": "Enter your solution here...",
+        "timeUp": "Time's up!",
+        "lastTask": "Last task reached. End simulation?"
+    },
+    "formulas": {
+        "title": "Formula Collection",
+        "search": "Search formulas...",
+        "combinatorics": "Combinatorics & Sequences",
+        "probability": "Probability",
+        "relations": "Relations & Sets",
+        "graphs": "Graph Theory",
+        "linearAlgebra": "Linear Algebra",
+        "optimization": "Optimization"
+    },
+    "settings": {
+        "title": "Settings",
+        "display": "Display",
+        "theme": "Color Theme",
+        "dark": "Dark",
+        "light": "Light",
+        "system": "System",
+        "fontSize": "Font Size",
+        "normal": "Normal",
+        "large": "Large",
+        "larger": "Very Large",
+        "language": "Language",
+        "data": "Data",
+        "resetProgress": "Reset Progress",
+        "resetAll": "Reset All",
+        "resetWarning": "⚠️ Really reset EVERYTHING?",
+        "resetDetails": "This will delete all solved exercises, your streak and your progress. This action cannot be undone!",
+        "allReset": "Everything reset!"
+    },
+    "toasts": {
+        "exerciseDone": "Exercise completed! 🎉",
+        "topicDone": "Topic completed! 🎯",
+        "cardsShuffle": "Cards shuffled! 🔀",
+        "roundComplete": "Round complete! 🎉",
+        "noMoreHints": "No more hints!",
+        "noWrongCards": "No wrong cards!",
+        "quizComplete": "Quiz complete",
+        "simulationEnd": "Simulation ended!",
+        "sectionNotAvailable": "Section not available",
+        "noExercisesFilter": "No exercises with these filters!"
+    },
+    "progress": {
+        "completed": "completed",
+        "ofSolved": "of {total} solved"
+    },
+    "common": {
+        "loading": "Loading...",
+        "error": "Error",
+        "success": "Success",
+        "info": "Info",
+        "warning": "Warning",
+        "yes": "Yes",
+        "no": "No",
+        "or": "or"
+    }
+}

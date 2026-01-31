@@ -1,0 +1,855 @@
+{
+  "meta": {
+    "version": "2.0",
+    "lastUpdated": "2026-01-27",
+    "totalExercises": 92
+  },
+  "exercises": [
+    {
+      "id": "ind-001",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Summenformel",
+      "question": "Beweisen Sie durch vollständige Induktion:\n∑(i=1 bis n) i = n(n+1)/2",
+      "hints": [
+        "IA: n=1 prüfen",
+        "IV: Annahme für n",
+        "IS: Zeige für n+1"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** n=1: Links=1, Rechts=1·2/2=1 ✓",
+          "**IV:** ∑(i=1 bis n) i = n(n+1)/2",
+          "**IS:** ∑(i=1 bis n+1) i = n(n+1)/2 + (n+1) = (n+1)(n+2)/2 ✓"
+        ],
+        "final": "Beweis vollständig. □"
+      }
+    },
+    {
+      "id": "ind-002",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Quadratsumme",
+      "question": "Beweisen Sie: ∑(i=1 bis n) i² = n(n+1)(2n+1)/6",
+      "hints": [
+        "IA: n=1",
+        "Beim IS: (n+1)² addieren"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** 1² = 1 und 1·2·3/6 = 1 ✓",
+          "**IV:** ∑i² = n(n+1)(2n+1)/6",
+          "**IS:** Zeige für n+1"
+        ],
+        "final": "Formel gilt für alle n ∈ ℕ. □"
+      }
+    },
+    {
+      "id": "ind-003",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Teilbarkeit",
+      "question": "Beweisen Sie: 6 teilt n³-n für alle n ∈ ℕ",
+      "hints": [
+        "n³-n = n(n-1)(n+1)",
+        "Produkt dreier aufeinanderfolgender Zahlen"
+      ],
+      "solution": {
+        "steps": [
+          "n³-n = n(n²-1) = (n-1)n(n+1)",
+          "Produkt 3 aufeinanderfolgender Zahlen",
+          "Mindestens einer durch 2, einer durch 3 teilbar"
+        ],
+        "final": "6 | n³-n für alle n ∈ ℕ. □"
+      }
+    },
+    {
+      "id": "ind-004",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Ungleichung",
+      "question": "Beweisen Sie: 2^n > n für alle n ∈ ℕ",
+      "hints": [
+        "IA: n=1: 2>1",
+        "IS: 2^(n+1) = 2·2^n"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** n=1: 2¹=2 > 1 ✓",
+          "**IV:** 2^n > n",
+          "**IS:** 2^(n+1) = 2·2^n > 2n ≥ n+1 (für n≥1)"
+        ],
+        "final": "2^n > n für alle n ≥ 1. □"
+      }
+    },
+    {
+      "id": "ind-005",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Geometrische Summe",
+      "question": "Beweisen Sie: ∑(i=0 bis n) q^i = (q^(n+1)-1)/(q-1) für q≠1",
+      "hints": [
+        "IA: n=0",
+        "Beim IS: q^(n+1) addieren"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** n=0: q⁰=1 und (q-1)/(q-1)=1 ✓",
+          "**IV:** ∑q^i = (q^(n+1)-1)/(q-1)",
+          "**IS:** Addiere q^(n+1) und vereinfache"
+        ],
+        "final": "Geometrische Summenformel. □"
+      }
+    },
+    {
+      "id": "ind-006",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Fibonacci-Ungleichung",
+      "question": "Beweisen Sie: F_n ≤ 2^n für alle n ∈ ℕ₀\n(F_0=0, F_1=1, F_n=F_{n-1}+F_{n-2})",
+      "hints": [
+        "Starke Induktion verwenden",
+        "IA für n=0,1"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** F_0=0≤1, F_1=1≤2 ✓",
+          "**IV:** F_k ≤ 2^k für alle k≤n",
+          "**IS:** F_{n+1} = F_n + F_{n-1} ≤ 2^n + 2^{n-1} < 2^{n+1}"
+        ],
+        "final": "F_n ≤ 2^n für alle n. □"
+      }
+    },
+    {
+      "id": "ind-007",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Binomische Formel",
+      "question": "Beweisen Sie den Binomischen Lehrsatz:\n(a+b)^n = ∑(k=0 bis n) C(n,k) a^(n-k) b^k",
+      "hints": [
+        "Induktion über n",
+        "Pascal-Regel verwenden"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** n=1: (a+b)¹ = a+b ✓",
+          "**IV:** Formel gilt für n",
+          "**IS:** (a+b)^(n+1) = (a+b)·(a+b)^n"
+        ],
+        "final": "Binomischer Lehrsatz. □"
+      }
+    },
+    {
+      "id": "ind-008",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Rekursive Folge",
+      "question": "Sei a_1=1, a_{n+1}=a_n+2n. Beweisen Sie: a_n=n²-n+1",
+      "hints": [
+        "IA: n=1",
+        "IS: Rekursion einsetzen"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** a_1=1 und 1²-1+1=1 ✓",
+          "**IV:** a_n = n²-n+1",
+          "**IS:** a_{n+1} = a_n+2n = n²-n+1+2n = n²+n+1 = (n+1)²-(n+1)+1 ✓"
+        ],
+        "final": "a_n = n²-n+1 für alle n. □"
+      }
+    },
+    {
+      "id": "ind-009",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Summe ungerader Zahlen",
+      "question": "Beweisen Sie: 1+3+5+...+(2n-1) = n²",
+      "hints": [
+        "∑(i=1 bis n)(2i-1)",
+        "IA: n=1"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** n=1: 2·1-1=1=1² ✓",
+          "**IV:** ∑(2i-1) = n²",
+          "**IS:** n² + (2(n+1)-1) = n² + 2n+1 = (n+1)² ✓"
+        ],
+        "final": "Summe = n². □"
+      }
+    },
+    {
+      "id": "ind-010",
+      "tag": "A1",
+      "topic": "Induktion",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Potenzmenge",
+      "question": "Beweisen Sie: |P(M)| = 2^|M| für endliche Mengen M",
+      "hints": [
+        "Induktion über |M|",
+        "Neues Element: entweder drin oder nicht"
+      ],
+      "solution": {
+        "steps": [
+          "**IA:** |M|=0: |P(∅)|=|{∅}|=1=2⁰ ✓",
+          "**IV:** |P(M)|=2^n für |M|=n",
+          "**IS:** Sei M'=M∪{x}. Jede Teilmenge von M' enthält x oder nicht."
+        ],
+        "final": "|P(M)| = 2^|M|. □"
+      }
+    },
+    {
+      "id": "prob-001",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Würfelwurf",
+      "question": "Ein fairer Würfel wird zweimal geworfen.\nP(Summe = 7) = ?",
+      "hints": [
+        "6×6=36 Möglichkeiten",
+        "Welche Paare ergeben 7?"
+      ],
+      "solution": {
+        "steps": [
+          "Günstige: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1)",
+          "6 günstige von 36 möglichen"
+        ],
+        "final": "P = 6/36 = 1/6"
+      }
+    },
+    {
+      "id": "prob-002",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Bedingte Wahrscheinlichkeit",
+      "question": "Urne: 3 rote, 2 blaue Kugeln.\n2 Kugeln ohne Zurücklegen.\nP(2. rot | 1. rot) = ?",
+      "hints": [
+        "Nach 1. Zug: 2 rote, 2 blaue"
+      ],
+      "solution": {
+        "steps": [
+          "Nach rotem Zug: 4 Kugeln, davon 2 rot",
+          "P(2.rot|1.rot) = 2/4 = 1/2"
+        ],
+        "final": "P = 1/2"
+      }
+    },
+    {
+      "id": "prob-003",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Satz von Bayes",
+      "question": "Test: 95% Sensitivität, 90% Spezifität.\nKrankheit: 1% Prävalenz.\nP(krank | positiv) = ?",
+      "hints": [
+        "Bayes: P(K|+) = P(+|K)·P(K)/P(+)",
+        "P(+) = P(+|K)·P(K) + P(+|¬K)·P(¬K)"
+      ],
+      "solution": {
+        "steps": [
+          "P(+) = 0.95·0.01 + 0.10·0.99 = 0.1085",
+          "P(K|+) = 0.95·0.01/0.1085 ≈ 0.0876"
+        ],
+        "final": "P ≈ 8.76%"
+      }
+    },
+    {
+      "id": "prob-004",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Geburtstagsproblem",
+      "question": "Wie groß ist P(mind. 2 haben gleichen Geburtstag) bei 23 Personen?",
+      "hints": [
+        "P(alle verschieden) berechnen",
+        "1 - P(alle verschieden)"
+      ],
+      "solution": {
+        "steps": [
+          "P(verschieden) = 365/365 · 364/365 · ... · 343/365",
+          "P(verschieden) ≈ 0.493",
+          "P(Kollision) = 1 - 0.493 ≈ 0.507"
+        ],
+        "final": "P ≈ 50.7%"
+      }
+    },
+    {
+      "id": "prob-005",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Erwartungswert",
+      "question": "X = Anzahl Sechsen bei 3 Würfelwürfen.\nE[X] = ?",
+      "hints": [
+        "Binomialverteilung: n=3, p=1/6",
+        "E[X] = n·p"
+      ],
+      "solution": {
+        "steps": [
+          "X ~ Bin(3, 1/6)",
+          "E[X] = n·p = 3 · 1/6 = 1/2"
+        ],
+        "final": "E[X] = 0.5"
+      }
+    },
+    {
+      "id": "prob-006",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Varianz",
+      "question": "X ~ Bin(10, 0.3).\nVar(X) = ?",
+      "hints": [
+        "Var(X) = n·p·(1-p)"
+      ],
+      "solution": {
+        "steps": [
+          "Var(X) = n·p·(1-p)",
+          "= 10 · 0.3 · 0.7 = 2.1"
+        ],
+        "final": "Var(X) = 2.1"
+      }
+    },
+    {
+      "id": "prob-007",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Totale Wahrscheinlichkeit",
+      "question": "3 Urnen: U1(2r,3b), U2(4r,1b), U3(1r,4b).\nUrne zufällig gewählt, Kugel gezogen.\nP(rot) = ?",
+      "hints": [
+        "P(rot) = ∑P(rot|Ui)·P(Ui)",
+        "Jede Urne gleich wahrscheinlich"
+      ],
+      "solution": {
+        "steps": [
+          "P(U1)=P(U2)=P(U3)=1/3",
+          "P(r|U1)=2/5, P(r|U2)=4/5, P(r|U3)=1/5",
+          "P(r) = (2/5+4/5+1/5)/3 = 7/15"
+        ],
+        "final": "P = 7/15"
+      }
+    },
+    {
+      "id": "prob-008",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Additionssatz",
+      "question": "P(A)=0.4, P(B)=0.3, P(A∩B)=0.1.\nP(A∪B) = ?",
+      "hints": [
+        "P(A∪B) = P(A)+P(B)-P(A∩B)"
+      ],
+      "solution": {
+        "steps": [
+          "P(A∪B) = 0.4 + 0.3 - 0.1 = 0.6"
+        ],
+        "final": "P = 0.6"
+      }
+    },
+    {
+      "id": "prob-009",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Unabhängigkeit",
+      "question": "P(A)=0.5, P(B)=0.4.\nA,B unabhängig. P(A∩B) = ?",
+      "hints": [
+        "Unabhängig: P(A∩B)=P(A)·P(B)"
+      ],
+      "solution": {
+        "steps": [
+          "P(A∩B) = P(A)·P(B) = 0.5·0.4 = 0.2"
+        ],
+        "final": "P = 0.2"
+      }
+    },
+    {
+      "id": "prob-010",
+      "tag": "A2",
+      "topic": "Wahrscheinlichkeit",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Markov-Kette",
+      "question": "Übergangsmatrix P = [[0.7,0.3],[0.4,0.6]].\nStart in Zustand 1. P(Zustand 2 nach 2 Schritten)?",
+      "hints": [
+        "P² berechnen",
+        "(P²)₁₂ ablesen"
+      ],
+      "solution": {
+        "steps": [
+          "P² = [[0.61,0.39],[0.52,0.48]]",
+          "P(Z2 nach 2) = 0.39"
+        ],
+        "final": "P = 0.39"
+      }
+    },
+    {
+      "id": "rel-001",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Eigenschaften prüfen",
+      "question": "R = {(1,1),(1,2),(2,1),(2,2),(3,3)} auf M={1,2,3}.\nReflexiv? Symmetrisch? Transitiv?",
+      "hints": [
+        "Reflexiv: ∀x:(x,x)∈R",
+        "Symmetrisch: (a,b)∈R⇒(b,a)∈R"
+      ],
+      "solution": {
+        "steps": [
+          "Reflexiv: (1,1),(2,2),(3,3)∈R ✓",
+          "Symmetrisch: (1,2)↔(2,1) ✓",
+          "Transitiv: (1,2),(2,1)→(1,1)∈R ✓"
+        ],
+        "final": "Äquivalenzrelation!"
+      }
+    },
+    {
+      "id": "rel-002",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Äquivalenzklassen",
+      "question": "R aus voriger Aufgabe.\nBestimme Äquivalenzklassen.",
+      "hints": [
+        "[a] = {b | (a,b)∈R}"
+      ],
+      "solution": {
+        "steps": [
+          "[1] = {1,2}",
+          "[2] = {1,2} = [1]",
+          "[3] = {3}"
+        ],
+        "final": "Klassen: {1,2}, {3}"
+      }
+    },
+    {
+      "id": "rel-003",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Teilbarkeitsrelation",
+      "question": "R auf ℕ: aRb ⟺ a|b.\nReflexiv? Antisymmetrisch? Transitiv?",
+      "hints": [
+        "a|a? a|b ∧ b|a → ?",
+        "a|b ∧ b|c → a|c?"
+      ],
+      "solution": {
+        "steps": [
+          "Reflexiv: a|a ✓",
+          "Antisymmetrisch: a|b ∧ b|a → a=b ✓",
+          "Transitiv: a|b ∧ b|c → a|c ✓"
+        ],
+        "final": "Ordnungsrelation!"
+      }
+    },
+    {
+      "id": "rel-004",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Reflexiver Abschluss",
+      "question": "R = {(1,2),(2,3)} auf M={1,2,3}.\nBestimme reflexiven Abschluss.",
+      "hints": [
+        "Füge (x,x) für alle x∈M hinzu"
+      ],
+      "solution": {
+        "steps": [
+          "r(R) = R ∪ {(1,1),(2,2),(3,3)}",
+          "= {(1,1),(1,2),(2,2),(2,3),(3,3)}"
+        ],
+        "final": "5 Elemente"
+      }
+    },
+    {
+      "id": "rel-005",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Transitiver Abschluss",
+      "question": "R = {(1,2),(2,3),(3,1)} auf M={1,2,3}.\nBestimme transitiven Abschluss.",
+      "hints": [
+        "Warshall-Algorithmus",
+        "Oder: t(R) = R∪R²∪R³∪..."
+      ],
+      "solution": {
+        "steps": [
+          "R enthält Zyklus",
+          "t(R) = M×M (alle Paare)"
+        ],
+        "final": "9 Elemente"
+      }
+    },
+    {
+      "id": "rel-006",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Hasse-Diagramm",
+      "question": "M={1,2,3,4,6,12}, R Teilbarkeit.\nZeichne Hasse-Diagramm.",
+      "hints": [
+        "Ordne nach Größe",
+        "Verbinde direkte Teilbarkeiten"
+      ],
+      "solution": {
+        "steps": [
+          "12 oben",
+          "↙4  6↘",
+          "↙2→↗",
+          "1 unten"
+        ],
+        "final": "Hasse-Diagramm"
+      }
+    },
+    {
+      "id": "rel-007",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Funktionen als Relation",
+      "question": "f: M→N ist Funktion.\nWelche Eigenschaften hat f als Relation?",
+      "hints": [
+        "Rechtseindeutig = Funktion",
+        "Linkseindeutig = injektiv"
+      ],
+      "solution": {
+        "steps": [
+          "Rechtseindeutig: ja (Definition)",
+          "Linkstotal: ja (jedes x hat Bild)"
+        ],
+        "final": "Rechtseindeutig und linkstotal"
+      }
+    },
+    {
+      "id": "rel-008",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Wohlordnung",
+      "question": "Ist (ℕ,≤) wohlgeordnet?\nBegründung.",
+      "hints": [
+        "Wohlordnung: jede nichtleere Teilmenge hat Minimum"
+      ],
+      "solution": {
+        "steps": [
+          "≤ ist Ordnung auf ℕ",
+          "Jede nichtleere Teilmenge hat kleinstes Element",
+          "(Archimedisches Prinzip)"
+        ],
+        "final": "Ja, wohlgeordnet!"
+      }
+    },
+    {
+      "id": "rel-009",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Partition",
+      "question": "M={1,2,3,4,5,6}.\nP={{1,3,5},{2,4},{6}} ist Partition?\nZugehörige Äquivalenzrelation?",
+      "hints": [
+        "Partition: disjunkt + Vereinigung=M",
+        "R: aRb ⟺ a,b in gleicher Klasse"
+      ],
+      "solution": {
+        "steps": [
+          "Disjunkt: ✓",
+          "Vereinigung = M: ✓",
+          "R = {(1,1),(1,3),(1,5),(3,1),(3,3),...}"
+        ],
+        "final": "Ja, gültige Partition"
+      }
+    },
+    {
+      "id": "rel-010",
+      "tag": "A3",
+      "topic": "Relationen",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Kongruenzrelation",
+      "question": "R auf ℤ: aRb ⟺ 3|(a-b).\nÄquivalenzrelation? Klassen?",
+      "hints": [
+        "Reste bei Division durch 3",
+        "Drei Klassen"
+      ],
+      "solution": {
+        "steps": [
+          "Reflexiv: 3|(a-a)=0 ✓",
+          "Symmetrisch: 3|(a-b) → 3|(b-a) ✓",
+          "Transitiv: ✓"
+        ],
+        "final": "Klassen: [0]={...,-3,0,3,6,...}, [1], [2]"
+      }
+    },
+    {
+      "id": "graph-001",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Grad-Check",
+      "question": "Graph mit Graden (3,3,3,3,4).\nAnzahl Kanten?",
+      "hints": [
+        "Handschlaglemma: ∑deg = 2|E|"
+      ],
+      "solution": {
+        "steps": [
+          "∑deg = 3+3+3+3+4 = 16",
+          "|E| = 16/2 = 8"
+        ],
+        "final": "|E| = 8"
+      }
+    },
+    {
+      "id": "graph-002",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Valenzsequenz",
+      "question": "Ist (4,3,3,2,2) realisierbar?",
+      "hints": [
+        "Summe gerade?",
+        "Erdős-Gallai oder konstruktiv"
+      ],
+      "solution": {
+        "steps": [
+          "Summe = 14 (gerade ✓)",
+          "Konstruktion möglich"
+        ],
+        "final": "Ja, realisierbar"
+      }
+    },
+    {
+      "id": "graph-003",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Euler-Weg",
+      "question": "Graph: Grade (2,2,3,3,4,4).\nExistiert Eulerweg?",
+      "hints": [
+        "Eulerweg: 0 oder 2 ungerade Knoten",
+        "Eulertour: alle gerade"
+      ],
+      "solution": {
+        "steps": [
+          "Ungerade Grade: 3,3 → 2 Knoten",
+          "Eulerweg existiert (Start/Ende bei 3er)"
+        ],
+        "final": "Ja, Eulerweg!"
+      }
+    },
+    {
+      "id": "graph-004",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 1,
+      "source": "Grundlagen",
+      "title": "Zusammenhang",
+      "question": "Graph G hat 6 Knoten, 4 Kanten.\nZusammenhängend?",
+      "hints": [
+        "Baum braucht n-1 Kanten",
+        "Weniger → nicht zusammenhängend"
+      ],
+      "solution": {
+        "steps": [
+          "Für Zusammenhang: mind. n-1=5 Kanten",
+          "Nur 4 Kanten"
+        ],
+        "final": "Nicht zwingend zusammenhängend"
+      }
+    },
+    {
+      "id": "graph-005",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 2,
+      "source": "Altklausur",
+      "title": "Bipartit",
+      "question": "K₅ ist bipartit?",
+      "hints": [
+        "Bipartit ⟺ keine ungeraden Kreise",
+        "K₅ enthält Dreiecke"
+      ],
+      "solution": {
+        "steps": [
+          "K₅ enthält K₃ als Teilgraph",
+          "Dreieck ist ungerader Kreis"
+        ],
+        "final": "Nein, nicht bipartit"
+      }
+    },
+    {
+      "id": "graph-006",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Planarer Graph",
+      "question": "K₃,₃ ist planar?",
+      "hints": [
+        "Kuratowski: K₅ oder K₃,₃ → nicht planar"
+      ],
+      "solution": {
+        "steps": [
+          "K₃,₃ ist einer der beiden verbotenen Minoren"
+        ],
+        "final": "Nein, nicht planar"
+      }
+    },
+    {
+      "id": "graph-007",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "Chromatische Zahl",
+      "question": "χ(K_n) = ?",
+      "hints": [
+        "Vollständiger Graph: je 2 adjazent",
+        "Jeder Knoten braucht eigene Farbe"
+      ],
+      "solution": {
+        "steps": [
+          "Alle Knoten paarweise verbunden",
+          "n Farben notwendig und hinreichend"
+        ],
+        "final": "χ(K_n) = n"
+      }
+    },
+    {
+      "id": "graph-008",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "BFS-Reihenfolge",
+      "question": "Pfad P₅: 1-2-3-4-5.\nBFS ab Knoten 3?",
+      "hints": [
+        "Breitensuche: Ebene für Ebene"
+      ],
+      "solution": {
+        "steps": [
+          "Level 0: 3",
+          "Level 1: 2, 4",
+          "Level 2: 1, 5"
+        ],
+        "final": "Reihenfolge: 3,2,4,1,5"
+      }
+    },
+    {
+      "id": "graph-009",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 2,
+      "source": "Grundlagen",
+      "title": "DFS-Reihenfolge",
+      "question": "Gleicher Graph P₅.\nDFS ab Knoten 3 (links zuerst)?",
+      "hints": [
+        "Tiefensuche: so tief wie möglich"
+      ],
+      "solution": {
+        "steps": [
+          "Start 3 → 2 → 1 (Sackgasse)",
+          "Zurück → 4 → 5"
+        ],
+        "final": "Reihenfolge: 3,2,1,4,5"
+      }
+    },
+    {
+      "id": "graph-010",
+      "tag": "A4",
+      "topic": "Graphentheorie",
+      "difficulty": 3,
+      "source": "Altklausur",
+      "title": "Adjazenzmatrix",
+      "question": "A = [[0,1,1],[1,0,1],[1,1,0]].\nWelcher Graph? χ = ?",
+      "hints": [
+        "A symmetrisch → ungerichtet",
+        "Diagonal 0 → keine Schleifen"
+      ],
+      "solution": {
+        "steps": [
+          "Vollständiger Graph K₃",
+          "χ(K₃) = 3"
+        ],
+        "final": "K₃, χ=3"
+      }
+    }
+  ],
+  "tags": {
+    "A1": {
+      "name": "Induktion",
+      "color": "#6366f1"
+    },
+    "A2": {
+      "name": "Wahrscheinlichkeit",
+      "color": "#8b5cf6"
+    },
+    "A3": {
+      "name": "Relationen",
+      "color": "#a855f7"
+    },
+    "A4": {
+      "name": "Graphen Basics",
+      "color": "#22c55e"
+    },
+    "A5": {
+      "name": "Bäume & Prüfer",
+      "color": "#10b981"
+    },
+    "A6": {
+      "name": "Matching",
+      "color": "#f59e0b"
+    },
+    "A7": {
+      "name": "Lineare Algebra",
+      "color": "#3b82f6"
+    },
+    "A8": {
+      "name": "Simplex/LP",
+      "color": "#ef4444"
+    },
+    "A9": {
+      "name": "KKT/Optimierung",
+      "color": "#ec4899"
+    }
+  }
+}

@@ -1,0 +1,1122 @@
+/* =====================================================
+   AlgoMath Trainer - Exercises Styling
+   CSS für das Übungssystem mit Spaced Repetition
+   ===================================================== */
+
+/* =====================================================
+   Allgemeine Exercise Container
+   ===================================================== */
+
+.exercise-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border-color, #e0e0e0);
+}
+
+.exercise-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: var(--text-secondary, #666);
+    font-weight: 500;
+}
+
+.progress-bar {
+    width: 150px;
+    height: 8px;
+    background: var(--bg-secondary, #f0f0f0);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color, #4a90d9) 0%, var(--primary-light, #6ba3e0) 100%);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.exercise-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    background: var(--bg-secondary, #f5f5f5);
+    border-radius: 20px;
+}
+
+.stat-correct {
+    color: var(--success-color, #28a745);
+}
+
+.stat-wrong {
+    color: var(--error-color, #dc3545);
+}
+
+/* =====================================================
+   Question Display
+   ===================================================== */
+
+.exercise-question {
+    background: var(--card-bg, #fff);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow, 0 2px 8px rgba(0,0,0,0.08));
+}
+
+.question-meta {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.difficulty-badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.difficulty-easy {
+    background: #d4edda;
+    color: #155724;
+}
+
+.difficulty-medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.difficulty-hard {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.module-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--bg-secondary, #e9ecef);
+    color: var(--text-secondary, #666);
+}
+
+.question-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-primary, #333);
+    margin-bottom: 20px;
+}
+
+/* =====================================================
+   Multiple Choice
+   ===================================================== */
+
+.mc-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mc-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg-secondary, #f8f9fa);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mc-option:hover:not(.disabled) {
+    background: var(--bg-hover, #e9ecef);
+    border-color: var(--primary-light, #6ba3e0);
+}
+
+.mc-option.selected {
+    border-color: var(--primary-color, #4a90d9);
+    background: rgba(74, 144, 217, 0.1);
+}
+
+.mc-option.correct {
+    border-color: var(--success-color, #28a745);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.mc-option.wrong {
+    border-color: var(--error-color, #dc3545);
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.mc-option.disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.mc-checkbox {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--border-color, #ddd);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.mc-option.selected .mc-checkbox {
+    background: var(--primary-color, #4a90d9);
+    border-color: var(--primary-color, #4a90d9);
+}
+
+.mc-option.correct .mc-checkbox {
+    background: var(--success-color, #28a745);
+    border-color: var(--success-color, #28a745);
+}
+
+.mc-option.wrong .mc-checkbox {
+    background: var(--error-color, #dc3545);
+    border-color: var(--error-color, #dc3545);
+}
+
+.mc-checkbox::after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s ease;
+}
+
+.mc-option.selected .mc-checkbox::after,
+.mc-option.correct .mc-checkbox::after,
+.mc-option.wrong .mc-checkbox::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.mc-option.wrong .mc-checkbox::after {
+    content: '✕';
+}
+
+.mc-text {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   Input Exercises
+   ===================================================== */
+
+.input-exercise {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-field {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px solid var(--border-color, #ddd);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.input-field:focus {
+    border-color: var(--primary-color, #4a90d9);
+}
+
+.input-field.correct {
+    border-color: var(--success-color, #28a745);
+    background: rgba(40, 167, 69, 0.05);
+}
+
+.input-field.wrong {
+    border-color: var(--error-color, #dc3545);
+    background: rgba(220, 53, 69, 0.05);
+}
+
+/* =====================================================
+   Ordering Exercises (Drag & Drop)
+   ===================================================== */
+
+.ordering-exercise {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ordering-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg-secondary, #f8f9fa);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: grab;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.ordering-item:active {
+    cursor: grabbing;
+}
+
+.ordering-item.dragging {
+    opacity: 0.5;
+    transform: scale(0.98);
+}
+
+.ordering-item.drag-over {
+    border-color: var(--primary-color, #4a90d9);
+    background: rgba(74, 144, 217, 0.1);
+}
+
+.ordering-item.correct {
+    border-color: var(--success-color, #28a745);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.ordering-item.wrong {
+    border-color: var(--error-color, #dc3545);
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.ordering-handle {
+    color: var(--text-secondary, #999);
+    font-size: 18px;
+}
+
+.ordering-number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-color, #4a90d9);
+    color: white;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.ordering-text {
+    flex: 1;
+    font-size: 15px;
+}
+
+/* =====================================================
+   Matching Exercises
+   ===================================================== */
+
+.matching-exercise {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.matching-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.matching-column-header {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary, #666);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.matching-item {
+    padding: 14px 16px;
+    background: var(--bg-secondary, #f8f9fa);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.matching-item:hover:not(.disabled):not(.matched) {
+    border-color: var(--primary-light, #6ba3e0);
+}
+
+.matching-item.selected {
+    border-color: var(--primary-color, #4a90d9);
+    background: rgba(74, 144, 217, 0.15);
+}
+
+.matching-item.matched {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.matching-item.correct {
+    border-color: var(--success-color, #28a745);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.matching-item.wrong {
+    border-color: var(--error-color, #dc3545);
+    background: rgba(220, 53, 69, 0.1);
+}
+
+/* =====================================================
+   Fill Sequence Exercises
+   ===================================================== */
+
+.fill-sequence-exercise {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.sequence-item {
+    padding: 12px 16px;
+    background: var(--bg-secondary, #f8f9fa);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.sequence-blank {
+    min-width: 80px;
+    padding: 10px 14px;
+    border: 2px dashed var(--border-color, #ccc);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    background: white;
+}
+
+.sequence-blank.filled {
+    border-style: solid;
+    border-color: var(--primary-color, #4a90d9);
+    background: rgba(74, 144, 217, 0.1);
+}
+
+.sequence-blank.correct {
+    border-color: var(--success-color, #28a745);
+    background: rgba(40, 167, 69, 0.1);
+}
+
+.sequence-blank.wrong {
+    border-color: var(--error-color, #dc3545);
+    background: rgba(220, 53, 69, 0.1);
+}
+
+.sequence-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color, #e0e0e0);
+}
+
+.sequence-option {
+    padding: 10px 16px;
+    background: var(--primary-color, #4a90d9);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.sequence-option:hover {
+    background: var(--primary-dark, #3a7bc8);
+    transform: translateY(-2px);
+}
+
+.sequence-option.used {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   Interactive Exercises
+   ===================================================== */
+
+.interactive-canvas-container {
+    width: 100%;
+    background: var(--bg-secondary, #f8f9fa);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.interactive-canvas {
+    width: 100%;
+    display: block;
+}
+
+.interactive-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.interactive-btn {
+    padding: 10px 20px;
+    background: var(--bg-secondary, #e9ecef);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.interactive-btn:hover {
+    background: var(--bg-hover, #dee2e6);
+}
+
+.interactive-btn.active {
+    background: var(--primary-color, #4a90d9);
+    color: white;
+}
+
+/* =====================================================
+   Feedback Card
+   ===================================================== */
+
+.feedback-card {
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-card.correct {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 1px solid #c3e6cb;
+}
+
+.feedback-card.wrong {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border: 1px solid #f5c6cb;
+}
+
+.feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.feedback-icon {
+    font-size: 24px;
+}
+
+.feedback-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.feedback-card.correct .feedback-title {
+    color: #155724;
+}
+
+.feedback-card.wrong .feedback-title {
+    color: #721c24;
+}
+
+.feedback-explanation {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary, #333);
+    margin-bottom: 12px;
+}
+
+.feedback-xp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color, #4a90d9);
+}
+
+/* =====================================================
+   Hint Button & Display
+   ===================================================== */
+
+.hint-section {
+    margin-top: 16px;
+}
+
+.hint-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: transparent;
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary, #666);
+    transition: all 0.2s ease;
+}
+
+.hint-btn:hover {
+    background: var(--bg-secondary, #f8f9fa);
+    border-color: var(--primary-color, #4a90d9);
+    color: var(--primary-color, #4a90d9);
+}
+
+.hint-display {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   Action Buttons
+   ===================================================== */
+
+.exercise-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-primary {
+    padding: 14px 28px;
+    background: var(--primary-color, #4a90d9);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark, #3a7bc8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 144, 217, 0.3);
+}
+
+.btn-primary:disabled {
+    background: var(--text-secondary, #999);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-secondary {
+    padding: 14px 28px;
+    background: var(--bg-secondary, #f8f9fa);
+    color: var(--text-primary, #333);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--bg-hover, #e9ecef);
+}
+
+/* =====================================================
+   Summary Screen
+   ===================================================== */
+
+.summary-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.summary-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.summary-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary, #333);
+    margin-bottom: 8px;
+}
+
+.summary-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary, #666);
+    margin-bottom: 32px;
+}
+
+.summary-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.summary-stat {
+    text-align: center;
+}
+
+.summary-stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--primary-color, #4a90d9);
+    display: block;
+}
+
+.summary-stat-label {
+    font-size: 13px;
+    color: var(--text-secondary, #666);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-accuracy {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 32px;
+    position: relative;
+}
+
+.summary-accuracy-ring {
+    transform: rotate(-90deg);
+}
+
+.summary-accuracy-ring circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.summary-accuracy-ring .bg {
+    stroke: var(--bg-secondary, #e0e0e0);
+}
+
+.summary-accuracy-ring .fill {
+    stroke: var(--success-color, #28a745);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.summary-accuracy-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.summary-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* =====================================================
+   XP & Level Display
+   ===================================================== */
+
+.xp-display {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--bg-secondary, #f8f9fa);
+    border-radius: 20px;
+}
+
+.level-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 14px;
+    color: #6b5900;
+}
+
+.xp-bar-container {
+    flex: 1;
+    min-width: 100px;
+}
+
+.xp-bar {
+    height: 6px;
+    background: var(--bg-hover, #e0e0e0);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.xp-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ffd700 0%, #ffb700 100%);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.xp-text {
+    font-size: 11px;
+    color: var(--text-secondary, #666);
+    margin-top: 2px;
+}
+
+/* =====================================================
+   Streak Display
+   ===================================================== */
+
+.streak-display {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.streak-display.inactive {
+    background: var(--bg-secondary, #e0e0e0);
+    color: var(--text-secondary, #999);
+}
+
+/* =====================================================
+   Suggestion Button (Homepage)
+   ===================================================== */
+
+.suggestion-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--primary-color, #4a90d9) 0%, var(--primary-dark, #3a7bc8) 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(74, 144, 217, 0.3);
+}
+
+.suggestion-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(74, 144, 217, 0.4);
+}
+
+.suggestion-btn-icon {
+    font-size: 24px;
+}
+
+.suggestion-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--card-bg, #fff);
+    border-radius: 12px;
+    box-shadow: var(--card-shadow, 0 2px 8px rgba(0,0,0,0.08));
+    animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.suggestion-result.refreshing {
+    animation: refreshPulse 0.3s ease;
+}
+
+@keyframes refreshPulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.97); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.suggestion-module {
+    font-size: 12px;
+    color: var(--text-secondary, #666);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.suggestion-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary, #333);
+    margin-bottom: 16px;
+}
+
+.suggestion-start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--success-color, #28a745);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.suggestion-start-btn:hover {
+    background: #218838;
+}
+
+/* =====================================================
+   Dashboard Learning Stats
+   ===================================================== */
+
+.learning-stats-card {
+    background: var(--card-bg, #fff);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--card-shadow, 0 2px 8px rgba(0,0,0,0.08));
+}
+
+.learning-stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.learning-stats-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary, #333);
+}
+
+.learning-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 16px;
+}
+
+.learning-stat-item {
+    text-align: center;
+    padding: 16px;
+    background: var(--bg-secondary, #f8f9fa);
+    border-radius: 12px;
+}
+
+.learning-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color, #4a90d9);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.learning-stat-label {
+    font-size: 12px;
+    color: var(--text-secondary, #666);
+}
+
+/* =====================================================
+   Due Cards Indicator
+   ===================================================== */
+
+.due-cards-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: #ff6b6b;
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.due-cards-indicator.none {
+    background: var(--success-color, #28a745);
+}
+
+/* =====================================================
+   Responsive Design
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .exercise-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .matching-exercise {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-stats {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .exercise-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =====================================================
+   Dark Mode Support
+   ===================================================== */
+
+@media (prefers-color-scheme: dark) {
+    .exercise-question,
+    .feedback-card,
+    .summary-container,
+    .learning-stats-card {
+        background: var(--card-bg-dark, #1e1e1e);
+    }
+
+    .mc-option,
+    .ordering-item,
+    .matching-item,
+    .sequence-item,
+    .learning-stat-item {
+        background: var(--bg-secondary-dark, #2d2d2d);
+    }
+
+    .question-text,
+    .mc-text,
+    .ordering-text,
+    .feedback-explanation {
+        color: var(--text-primary-dark, #e0e0e0);
+    }
+
+    .hint-display {
+        background: #433d1a;
+        border-color: #8b7b00;
+    }
+}
+
+/* =====================================================
+   Animations
+   ===================================================== */
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.correct-animation {
+    animation: pulse 0.3s ease;
+}
+
+.wrong-animation {
+    animation: shake 0.3s ease;
+}
+
+@keyframes confetti {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100px) rotate(720deg);
+    }
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confetti 1s ease forwards;
+}

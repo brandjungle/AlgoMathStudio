@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AlgoMath Studio - Die interaktive Lernplattform für Algorithmische Mathematik.">
+    <title>AlgoMath Studio | Interactive Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="exercises.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">∞</span>
+            <span class="brand-text">AlgoMath Studio</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-section="dashboard" data-i18n="nav.dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-section="diskret" data-i18n="nav.discreteMath">Diskrete Mathe</a>
+            <a href="#" class="nav-link" data-section="numerik" data-i18n="nav.numerics">Numerik</a>
+            <a href="#" class="nav-link" data-section="optimierung" data-i18n="nav.optimization">Optimierung</a>
+            <a href="#" class="nav-link" data-section="formeln" data-i18n="nav.formulas">Formeln</a>
+        </div>
+        <div class="nav-right">
+            <!-- Language switcher will be inserted here by i18n.js -->
+        </div>
+        <div class="nav-progress">
+            <div class="progress-ring">
+                <svg viewBox="0 0 36 36">
+                    <path class="progress-bg"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="progress-bar" stroke-dasharray="0, 100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <span class="progress-text">0%</span>
+            </div>
+        </div>
+        <button class="formula-toggle-btn" onclick="toggleFormulaPanel()" data-i18n-title="formulas.title"
+            title="Formelsammlung">📖</button>
+    </nav>
+
+    <!-- Formelsammlung Slide-Over Panel -->
+    <div class="formula-panel" id="formula-panel">
+        <div class="formula-panel-header">
+            <h2 data-i18n="formulas.title">📖 Formelsammlung</h2>
+            <button class="formula-close-btn" onclick="toggleFormulaPanel()">✕</button>
+        </div>
+        <div class="formula-panel-content">
+            <div class="formula-section">
+                <button class="formula-accordion" onclick="toggleFormulaSection(this)" data-i18n="formulas.basics">🔢
+                    Grundlagen</button>
+                <div class="formula-accordion-content">
+                    <h4 data-i18n="formulas.induction">Vollständige Induktion</h4>
+                    <p data-i18n="formulas.ia">1. IA: Zeige Aussage für n=1</p>
+                    <p data-i18n="formulas.iv">2. IV: Annahme für n</p>
+                    <p data-i18n="formulas.is">3. IS: Zeige n → n+1</p>
+                    <h4 data-i18n="formulas.bayes_title">Satz von Bayes</h4>
+                    <code>P(A|B) = P(B|A) · P(A) / P(B)</code>
+                    <h4 data-i18n="formulas.equiv_title">Äquivalenzrelation</h4>
+                    <p data-i18n="formulas.equiv_desc">Reflexiv + Symmetrisch + Transitiv</p>
+                </div>
+            </div>
+            <div class="formula-section">
+                <button class="formula-accordion" onclick="toggleFormulaSection(this)"
+                    data-i18n="formulas.graphs_title">🌳 Graphentheorie</button>
+                <div class="formula-accordion-content">
+                    <h4 data-i18n="formulas.handshake">Handschlaglemma</h4>
+                    <code>Σ deg(v) = 2|E|</code>
+                    <h4 data-i18n="formulas.cayley">Cayley-Formel</h4>
+                    <p data-i18n="formulas.cayley_desc">Anzahl markierter Bäume: n^(n-2)</p>
+                    <h4 data-i18n="formulas.euler_tour">Euler-Tour</h4>
+                    <p data-i18n="formulas.euler_desc">Existiert ⇔ Alle Knoten gerader Grad</p>
+                    <h4 data-i18n="formulas.hall">Satz von Hall</h4>
+                    <p data-i18n="formulas.hall_desc">∀S⊆A: |N(S)| ≥ |S|</p>
+                </div>
+            </div>
+            <div class="formula-section">
+                <button class="formula-accordion" onclick="toggleFormulaSection(this)"
+                    data-i18n="formulas.numerics_title">📊 Numerik & LinAlg</button>
+                <div class="formula-accordion-content">
+                    <h4 data-i18n="formulas.cond">Konditionszahl</h4>
+                    <code>κ(A) = ||A|| · ||A⁻¹||</code>
+                    <h4 data-i18n="formulas.lu">LU-Zerlegung</h4>
+                    <code>A = L · U</code>
+                    <h4 data-i18n="formulas.cholesky">Cholesky</h4>
+                    <code>A = L · Lᵀ (<span data-i18n="formulas.cholesky_spd">SPD</span>)</code>
+                </div>
+            </div>
+            <div class="formula-section">
+                <button class="formula-accordion active" onclick="toggleFormulaSection(this)"
+                    data-i18n="formulas.opt_title">🎯 Optimierung
+                    (KKT)</button>
+                <div class="formula-accordion-content" style="display:block;">
+                    <h4 data-i18n="formulas.lagrange_func">Lagrange-Funktion</h4>
+                    <code>L(x,λ) = f(x) + λ·g(x)</code>
+                    <h4 data-i18n="formulas.kkt_title">KKT-Bedingungen</h4>
+                    <p data-i18n="formulas.stat">1️⃣ ∇L = 0 (Stationarität)</p>
+                    <p data-i18n="formulas.primal">2️⃣ g(x*) ≤ 0 (Primal zulässig)</p>
+                    <p data-i18n="formulas.dual">3️⃣ λ ≥ 0 (Dual zulässig)</p>
+                    <p data-i18n="formulas.slack">4️⃣ λ·g(x*) = 0 (Schlupf)</p>
+                    <h4 data-i18n="formulas.mnemonic">Merksatz</h4>
+                    <p class="hint" data-i18n="formulas.mnemonic_active">Wenn NB aktiv (g=0) → λ kann > 0 sein</p>
+                    <p class="hint" data-i18n="formulas.mnemonic_inactive">Wenn NB inaktiv (g<0) → λ MUSS=0 sein</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="title-line" data-i18n="hero.title">Algorithmische</span>
+                        <span class="title-line gradient-text" data-i18n="hero.title2">Mathematik</span>
+                    </h1>
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">Interaktive Lernplattform für Informatik &
+                        Mathematik</p>
+                    <p class="hero-description" data-i18n="hero.description">Interaktive Übungen, Visualisierungen und Schritt-für-Schritt Lösungen
+                        für deine Klausurvorbereitung.</p>
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="topics-completed">0</span>
+                            <span class="stat-label" data-i18n="stats.topics">Themen</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="exercises-completed">0</span>
+                            <span class="stat-label" data-i18n="stats.exercises">Übungen</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="streak-days">0</span>
+                            <span class="stat-label" data-i18n="stats.streak">Tage Streak</span>
+                        </div>
+                        <div class="stat-card xp-display">
+                            <span class="level-badge" id="user-level">1</span>
+                            <div class="xp-bar-container">
+                                <div class="xp-bar">
+                                    <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="xp-text" id="xp-text">0 / 100 XP</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Schlag mir was vor Button -->
+                    <div class="suggestion-section" style="margin-top: 24px;">
+                        <button class="suggestion-btn" onclick="showSuggestion()">
+                            <span class="suggestion-btn-icon">🎯</span>
+                            <span data-i18n="buttons.suggest">Schlag mir was vor!</span>
+                        </button>
+                        <div id="suggestion-result" class="suggestion-result" style="display: none;"></div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="math-animation">
+                        <div class="floating-symbol">∫</div>
+                        <div class="floating-symbol">∑</div>
+                        <div class="floating-symbol">∇</div>
+                        <div class="floating-symbol">∞</div>
+                        <div class="floating-symbol">π</div>
+                        <div class="floating-symbol">λ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topic Cards -->
+            <div class="topics-grid">
+                <h2 class="section-title" data-i18n="sections.learningAreas">Lernbereiche</h2>
+                <div class="cards-container">
+
+                    <!-- Diskrete Mathematik Card -->
+                    <div class="topic-card" data-topic="diskret">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="5" cy="6" r="2" />
+                                <circle cx="12" cy="6" r="2" />
+                                <circle cx="19" cy="6" r="2" />
+                                <circle cx="5" cy="18" r="2" />
+                                <circle cx="12" cy="18" r="2" />
+                                <circle cx="19" cy="18" r="2" />
+                                <line x1="5" y1="8" x2="5" y2="16" />
+                                <line x1="12" y1="8" x2="12" y2="16" />
+                                <line x1="7" y1="6" x2="10" y2="6" />
+                                <line x1="14" y1="6" x2="17" y2="6" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="cards.discreteMath.title">Diskrete Mathematik</h3>
+                        <p class="card-description" data-i18n="cards.discreteMath.description">Graphentheorie,
+                            Kombinatorik, Beweismethoden</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-label"><span class="progress-percent">0</span>% <span
+                                    data-i18n="cards.progress.completed">abgeschlossen</span></span>
+                        </div>
+                        <div class="card-topics">
+                            <span class="topic-tag" data-i18n="cards.progress.tags.graphs">Graphen</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.bfs_dfs">BFS/DFS</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.trees">Bäume</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.euler">Euler</span>
+                        </div>
+                    </div>
+
+                    <!-- Numerik Card -->
+                    <div class="topic-card" data-topic="numerik">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <line x1="3" y1="9" x2="21" y2="9" />
+                                <line x1="3" y1="15" x2="21" y2="15" />
+                                <line x1="9" y1="3" x2="9" y2="21" />
+                                <line x1="15" y1="3" x2="15" y2="21" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="cards.numerics.title">Numerik</h3>
+                        <p class="card-description" data-i18n="cards.numerics.description">Gauß, LU-Zerlegung, Cholesky,
+                            Kondition</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-label"><span class="progress-percent">0</span>% <span
+                                    data-i18n="cards.progress.completed">abgeschlossen</span></span>
+                        </div>
+                        <div class="card-topics">
+                            <span class="topic-tag" data-i18n="cards.progress.tags.gauss">Gauß</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.lu">LU</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.cholesky">Cholesky</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.error">Fehler</span>
+                        </div>
+                    </div>
+
+                    <!-- Optimierung Card -->
+                    <div class="topic-card" data-topic="optimierung">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="cards.optimization.title">Optimierung</h3>
+                        <p class="card-description" data-i18n="cards.optimization.description">KKT-Bedingungen &
+                            Lagrange-Multiplikatoren</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-label"><span class="progress-percent">0</span>% <span
+                                    data-i18n="cards.progress.completed">abgeschlossen</span></span>
+                        </div>
+                        <div class="card-topics">
+                            <span class="topic-tag" data-i18n="cards.progress.tags.kkt">KKT</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.lagrange">Lagrange</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.constraints">NBs</span>
+                        </div>
+                    </div>
+
+                    <!-- Formelsammlung Card -->
+                    <div class="topic-card" data-topic="formeln">
+                        <div class="card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14,2 14,8 20,8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                                <polyline points="10,9 9,9 8,9" />
+                            </svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="cards.formulas.title">Formelsammlung</h3>
+                        <p class="card-description" data-i18n="cards.formulas.description">Alle wichtigen Formeln auf
+                            einen Blick</p>
+                        <div class="card-progress">
+                            <div class="progress-bar-mini">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-label" data-i18n="cards.progress.available">Immer verfügbar</span>
+                        </div>
+                        <div class="card-topics">
+                            <span class="topic-tag" data-i18n="cards.progress.tags.quick">Schnellzugriff</span>
+                            <span class="topic-tag" data-i18n="cards.progress.tags.print">Druckbar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diskrete Mathematik Section -->
+        <section id="diskret" class="section">
+            <div class="section-header">
+                <button class="back-btn" data-section="dashboard" data-i18n="buttons.back">← Zurück</button>
+                <h1 data-i18n="cards.discreteMath.title">Diskrete Mathematik</h1>
+            </div>
+
+            <div class="module-grid">
+                <!-- Kombinatorik -->
+                <div class="module-card" id="kombinatorik-module">
+                    <div class="module-header">
+                        <h2 data-i18n="modules.combinatorics.title">📊 Kombinatorik</h2>
+                        <span class="module-status" data-i18n="modules.combinatorics.ready">Bereit</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="exercise-box">
+                            <h3 data-i18n="modules.combinatorics.subtitle">Fakultäten & Binomialkoeffizienten</h3>
+                            <div class="calculator-box">
+                                <div class="calc-input-group">
+                                    <label>n = </label>
+                                    <input type="number" id="factorial-n" min="0" max="170" value="5">
+                                    <button class="btn-primary" onclick="AlgoMath.calculateFactorial()"
+                                        data-i18n="modules.combinatorics.factorial_btn">n!
+                                        berechnen</button>
+                                </div>
+                                <div class="calc-result" id="factorial-result"></div>
+                            </div>
+                            <div class="calculator-box">
+                                <div class="calc-input-group">
+                                    <label>C(n,k): n = </label>
+                                    <input type="number" id="binom-n" min="0" max="100" value="5">
+                                    <label> k = </label>
+                                    <input type="number" id="binom-k" min="0" max="100" value="2">
+                                    <button class="btn-primary" onclick="AlgoMath.calculateBinomial()"
+                                        data-i18n="modules.combinatorics.calculate">Berechnen</button>
+                                </div>
+                                <div class="calc-result" id="binom-result"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphentheorie -->
+                <div class="module-card" id="graphen-module">
+                    <div class="module-header">
+                        <h2 data-i18n="modules.graphs.title">🔗 Graphentheorie</h2>
+                        <span class="module-status" data-i18n="modules.graphs.status">Interaktiv</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="graph-container">
+                            <canvas id="graph-canvas" width="600" height="400"></canvas>
+                            <div class="graph-controls">
+                                <button class="btn-secondary" onclick="AlgoMath.Graphen.reset()"
+                                    data-i18n="modules.graphs.btn_reset">Reset</button>
+                                <button class="btn-primary" onclick="AlgoMath.Graphen.runBFS()"
+                                    data-i18n="modules.graphs.btn_bfs">BFS starten</button>
+                                <button class="btn-primary" onclick="AlgoMath.Graphen.runDFS()"
+                                    data-i18n="modules.graphs.btn_dfs">DFS starten</button>
+                                <button class="btn-accent" onclick="AlgoMath.Graphen.findEuler()"
+                                    data-i18n="modules.graphs.btn_euler">Eulertour</button>
+                            </div>
+                            <p class="graph-hint" data-i18n="modules.graphs.hint">Klicke auf die Leinwand um Knoten zu
+                                erstellen. Shift+Klick auf zwei
+                                Knoten um eine Kante zu erstellen.</p>
+                        </div>
+                        <div class="algorithm-output" id="graph-output"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Numerik Section -->
+        <section id="numerik" class="section">
+            <div class="section-header">
+                <button class="back-btn" data-section="dashboard" data-i18n="buttons.back">← Zurück</button>
+                <h1 data-i18n="modules.numerics.title">Numerik & Lineare Algebra</h1>
+            </div>
+
+            <div class="module-grid">
+                <!-- Gauß-Algorithmus -->
+                <div class="module-card full-width" id="gauss-module">
+                    <div class="module-header">
+                        <h2 data-i18n="modules.numerics.gauss.title">🔢 Gauß-Algorithmus</h2>
+                        <span class="module-status" data-i18n="modules.numerics.gauss.status">Schritt-für-Schritt</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="matrix-input-section">
+                            <h3 data-i18n="modules.numerics.gauss.input_desc">Matrix eingeben (Zeilen durch ; trennen,
+                                Elemente durch Leerzeichen)</h3>
+                            <textarea id="gauss-matrix" data-i18n-placeholder="modules.numerics.gauss.placeholder"
+                                placeholder="1 2 3 4&#10;5 6 7 8&#10;9 10 11 12">1 2 1 | 8
+2 3 1 | 13
+1 1 2 | 9</textarea>
+                            <button class="btn-primary" onclick="AlgoMath.Gauss.start()"
+                                data-i18n="modules.numerics.gauss.btn_start">Gauß-Elimination
+                                starten</button>
+                        </div>
+                        <div class="gauss-steps" id="gauss-steps"></div>
+                    </div>
+                </div>
+
+                <!-- LU-Zerlegung -->
+                <div class="module-card" id="lu-module">
+                    <div class="module-header">
+                        <h2 data-i18n="modules.numerics.lu.title">📐 LU-Zerlegung</h2>
+                        <span class="module-status" data-i18n="modules.numerics.lu.status">Visualisierung</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="matrix-input-section">
+                            <h3 data-i18n="modules.numerics.lu.input_desc">Quadratische Matrix eingeben</h3>
+                            <textarea id="lu-matrix" data-i18n-placeholder="modules.numerics.lu.placeholder"
+                                placeholder="2 1 1&#10;4 3 3&#10;8 7 9">2 1 1
+4 3 3
+8 7 9</textarea>
+                            <button class="btn-primary" onclick="AlgoMath.LU.decompose()"
+                                data-i18n="modules.numerics.lu.btn_start">LU-Zerlegung
+                                berechnen</button>
+                        </div>
+                        <div class="lu-result" id="lu-result"></div>
+                    </div>
+                </div>
+
+                <!-- Cholesky -->
+                <div class="module-card" id="cholesky-module">
+                    <div class="module-header">
+                        <h2 data-i18n="modules.numerics.cholesky.title">✨ Cholesky-Zerlegung</h2>
+                        <span class="module-status" data-i18n="modules.numerics.cholesky.status">Für pos. def.
+                            Matrizen</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="matrix-input-section">
+                            <h3 data-i18n="modules.numerics.cholesky.input_desc">Symmetrische positiv definite Matrix
+                            </h3>
+                            <textarea id="cholesky-matrix" data-i18n-placeholder="modules.numerics.cholesky.placeholder"
+                                placeholder="4 12 -16&#10;12 37 -43&#10;-16 -43 98">4 12 -16
+12 37 -43
+-16 -43 98</textarea>
+                            <button class="btn-primary" onclick="AlgoMath.Cholesky.decompose()"
+                                data-i18n="modules.numerics.cholesky.btn_start">Cholesky
+                                berechnen</button>
+                        </div>
+                        <div class="cholesky-result" id="cholesky-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Optimierung Section -->
+        <section id="optimierung" class="section">
+            <div class="section-header">
+                <button class="back-btn" data-section="dashboard" data-i18n="buttons.back">← Zurück</button>
+                <h1 data-i18n="modules.optimization.title">Optimierung</h1>
+            </div>
+
+            <div class="module-grid">
+                <div class="module-card full-width" id="optimierung-info">
+                    <div class="module-header">
+                        <h2>🎯 KKT / Lagrange (Bonus)</h2>
+                        <span class="module-status">Optional</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="exercise-box">
+                            <h3 data-i18n="modules.optimization.exam_focus">Prüfungsfokus</h3>
+                            <p data-i18n="modules.optimization.exam_tip">Erst die sicheren Punkte aus
+                                <strong>A1–A7</strong> holen. KKT lohnt sich nur, wenn du
+                                noch Zeit übrig hast.
+                            </p>
+                            <button class="btn-primary" onclick="navigateToSection('kkt-trainer')"
+                                data-i18n="modules.optimization.btn_open">KKT Trainer
+                                öffnen</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Formelsammlung Section -->
+        <section id="formeln" class="section">
+            <div class="section-header">
+                <button class="back-btn" data-section="dashboard" data-i18n="buttons.back">← Zurück</button>
+                <h1 data-i18n="formulas.title">Formelsammlung</h1>
+                <input type="text" id="formula-search" data-i18n-placeholder="formulas.search"
+                    placeholder="🔍 Formel suchen..." class="search-input">
+            </div>
+
+            <div class="formulas-container">
+                <!-- Kombinatorik & Sequenzen -->
+                <div class="formula-category">
+                    <h2 data-i18n="formulas.combinatorics">Kombinatorik & Sequenzen</h2>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.factorial">Fakultät</h3>
+                        <div class="formula">n! = n · (n-1) · (n-2) · ... · 2 · 1</div>
+                        <div class="formula-note" data-i18n="formulas.factorial_note">0! = 1 (per Definition)</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.binomial">Binomialkoeffizient</h3>
+                        <div class="formula">C(n,k) = n! / (k! · (n-k)!)</div>
+                        <div class="formula-note" data-i18n="formulas.binomial_note">Anzahl Möglichkeiten, k aus n zu
+                            wählen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.catalan_rec">Catalan-Zahlen (rekursiv)</h3>
+                        <div class="formula">aₙ = (4n-2)/(n+1) · aₙ₋₁, mit a₁ = 1</div>
+                        <div class="formula-note" data-i18n="formulas.catalan_rec_note">Zählt kombinatorische Strukturen
+                            wie Klammerungen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.catalan_closed">Catalan-Zahlen (geschlossen)</h3>
+                        <div class="formula">aₙ = (n+2)(n+3)···(2n) / n! = ∏ᵢ₌ₙ₊₂²ⁿ i / n!</div>
+                        <div class="formula-note" data-i18n="formulas.catalan_closed_note">Geschlossene Form der
+                            Catalan-Zahlen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.fibonacci">Fibonacci-Zahlen</h3>
+                        <div class="formula">Fᵢ₊₂ = Fᵢ₊₁ + Fᵢ, mit F₀ = F₁ = 1</div>
+                        <div class="formula-note" data-i18n="formulas.fibonacci_note">Fundamentale Sequenz für
+                            Algorithmen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.fibonacci_ident">Fibonacci-Identität</h3>
+                        <div class="formula">Fₙ₊ₘ = Fₙ · Fₘ₋₂ + Fₙ₊₁ · Fₘ₋₁</div>
+                        <div class="formula-note" data-i18n="formulas.fibonacci_ident_note">Für m ≥ 2, n ≥ 1 (Beweis
+                            durch Induktion)</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.regions">Regionen durch n Geraden</h3>
+                        <div class="formula">R(n) = (n² + n + 2) / 2</div>
+                        <div class="formula-note" data-i18n="formulas.regions_note">Max. Anzahl Gebiete in der Ebene
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.stirling">Stirling-Approximation</h3>
+                        <div class="formula">n! ≈ √(2πn) · (n/e)ⁿ</div>
+                    </div>
+                </div>
+
+                <!-- Wahrscheinlichkeit -->
+                <div class="formula-category">
+                    <h2 data-i18n="nav.probability">Wahrscheinlichkeit</h2>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.expected_val">Erwartungswert (diskret)</h3>
+                        <div class="formula">E(X) = ∑ pᵢ · xᵢ</div>
+                        <div class="formula-note" data-i18n="formulas.expected_val_note">Gewichtete Summe aller Werte
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.expected_shift">Erwartungswert (Verschiebung)</h3>
+                        <div class="formula">E(X - a) = E(X) - a</div>
+                        <div class="formula-note" data-i18n="formulas.expected_shift_note">Gewinn = Auszahlung - Einsatz
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.binomial_dist">Binomialverteilung</h3>
+                        <div class="formula">P(k Erfolge) = C(n,k) · pᵏ · (1-p)ⁿ⁻ᵏ</div>
+                        <div class="formula-note" data-i18n="formulas.binomial_dist_note">n unabhängige Versuche mit
+                            Erfolgswahrscheinlichkeit p</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.conditional">Bedingte Wahrscheinlichkeit</h3>
+                        <div class="formula">P(A|B) = P(A ∩ B) / P(B)</div>
+                        <div class="formula-note" data-i18n="formulas.conditional_note">Wahrscheinlichkeit von A gegeben
+                            B</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.bayes">Satz von Bayes</h3>
+                        <div class="formula">P(A|B) = P(B|A) · P(A) / P(B)</div>
+                        <div class="formula-note" data-i18n="formulas.bayes_note">Umkehrung der bedingten
+                            Wahrscheinlichkeit</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.binomial_stats">Binomial: E[X] und Var[X]</h3>
+                        <div class="formula">E[X] = n·p, Var[X] = n·p·(1-p)</div>
+                    </div>
+                </div>
+
+                <!-- Relationen & Mengen -->
+                <div class="formula-category">
+                    <h2 data-i18n="tags.relations">Relationen & Mengen</h2>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.inverse_relation">Umgekehrte Relation</h3>
+                        <div class="formula">R^(op) = {(x,y) | (y,x) ∈ R}</div>
+                        <div class="formula-note" data-i18n="formulas.inverse_relation_note">Vertauscht die Richtung
+                            aller Paare</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.equiv_relation">Äquivalenzrelation</h3>
+                        <div class="formula">Reflexiv + Symmetrisch + Transitiv</div>
+                        <div class="formula-note" data-i18n="formulas.equiv_relation_note">→ Partition in
+                            Äquivalenzklassen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.order_relation">Ordnungsrelation</h3>
+                        <div class="formula">Reflexiv + Antisymmetrisch + Transitiv</div>
+                        <div class="formula-note" data-i18n="formulas.order_relation_note">Halbordnung → Hasse-Diagramm
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphentheorie -->
+                <div class="formula-category">
+                    <h2 data-i18n="tags.graphs">Graphentheorie</h2>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.handshake">Handschlaglemma</h3>
+                        <div class="formula">2|E| = ∑ deg(v)</div>
+                        <div class="formula-note" data-i18n="formulas.handshake_note">Summe aller Grade = 2 × Anzahl
+                            Kanten</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.tree_edges">Baum: Kantenanzahl</h3>
+                        <div class="formula">|E| = |V| - 1</div>
+                        <div class="formula-note" data-i18n="formulas.tree_edges_note">Ein Baum mit n Knoten hat n-1
+                            Kanten</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.tree_deg">Gradfolge eines Baums</h3>
+                        <div class="formula">∑ᵢ₌₁ⁿ dᵢ = 2n - 2</div>
+                        <div class="formula-note" data-i18n="formulas.tree_deg_note">Bedingung für Gradsequenz (dᵢ > 0)
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.hall">Hall'scher Heiratssatz</h3>
+                        <div class="formula">|N(H)| ≥ |H| für alle H ⊆ X</div>
+                        <div class="formula-note" data-i18n="formulas.hall_note">Bedingung für perfektes Matching
+                            (bipartit)</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.euler">Eulerweg/-tour</h3>
+                        <div class="formula">Eulerweg ⟺ 0 oder 2 ungerade Knoten</div>
+                        <div class="formula-note" data-i18n="formulas.euler_note">Eulertour ⟺ alle Grade gerade</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.pruefer">Prüfer-Code</h3>
+                        <div class="formula">Code-Länge = n - 2</div>
+                        <div class="formula-note" data-i18n="formulas.pruefer_note">Grad(v) = Häufigkeit im Code + 1
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.cayley">Cayley-Formel</h3>
+                        <div class="formula">#Bäume mit n Knoten = n^(n-2)</div>
+                    </div>
+                </div>
+
+                <!-- Lineare Algebra -->
+                <div class="formula-category">
+                    <h2 data-i18n="nav.numerics">Lineare Algebra</h2>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.lu">LU-Zerlegung</h3>
+                        <div class="formula">A = L · U</div>
+                        <div class="formula-note" data-i18n="formulas.lu_note">L = untere, U = obere Dreiecksmatrix
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.cholesky">Cholesky-Zerlegung</h3>
+                        <div class="formula">A = L · Lᵀ</div>
+                        <div class="formula-note" data-i18n="formulas.cholesky_note">Für symmetrische positiv definite
+                            Matrizen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.col_norm">Spaltensummennorm</h3>
+                        <div class="formula">||A||₁ = maxⱼ ∑ᵢ |aᵢⱼ|</div>
+                        <div class="formula-note" data-i18n="formulas.col_norm_note">Maximum der Spaltensummen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.row_norm">Zeilensummennorm</h3>
+                        <div class="formula">||A||∞ = maxᵢ ∑ⱼ |aᵢⱼ|</div>
+                        <div class="formula-note" data-i18n="formulas.row_norm_note">Maximum der Zeilensummen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.cond_num">Konditionszahl</h3>
+                        <div class="formula">κ(A) = ||A|| · ||A⁻¹||</div>
+                        <div class="formula-note" data-i18n="formulas.cond_num_note">κ groß = schlecht konditioniert
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.newton">Newton-Schritt</h3>
+                        <div class="formula">x^(k+1) = x^k - (Hf(x^k))⁻¹ · ∇f(x^k)</div>
+                        <div class="formula-note" data-i18n="formulas.newton_note">Minimierung mit Hesse-Matrix H</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.steepest">Steilster Abstieg</h3>
+                        <div class="formula">x^(k+1) = x^k - λ^k · ∇f(x^k)</div>
+                        <div class="formula-note" data-i18n="formulas.steepest_note">Gradient Descent mit Schrittweite λ
+                        </div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.spd">Symmetrische pos. definite Matrix</h3>
+                        <div class="formula">AᵀDA mit D ≻ 0 → sym. pos. semidef.</div>
+                    </div>
+                </div>
+
+                <!-- Optimierung -->
+                <div class="formula-category">
+                    <h2 data-i18n="nav.optimization">Optimierung</h2>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.lagrange_func">Lagrange-Funktion</h3>
+                        <div class="formula">L(x,λ) = f(x) + λ · g(x)</div>
+                        <div class="formula-note" data-i18n="formulas.lagrange_note">Für Gleichungs-NB: h(x) = 0</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.kkt_title">KKT-Bedingungen</h3>
+                        <div class="formula">∇f + μ∇g = 0, μ ≥ 0, g ≤ 0, μ·g = 0</div>
+                        <div class="formula-note" data-i18n="formulas.kkt_note">KKT-Bedingungen</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.convexity">Strenge Konvexität</h3>
+                        <div class="formula" data-i18n="formulas.hessian_pos_def">∇²f(x) > 0 (positiv definit)</div>
+                        <div class="formula-note" data-i18n="formulas.convexity_note">Garantiert globales Minimum</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.jensen">Jensen'sche Ungleichung</h3>
+                        <div class="formula">f(λx + (1-λ)y) ≤ λf(x) + (1-λ)f(y)</div>
+                        <div class="formula-note" data-i18n="formulas.jensen_note">Für konvexe Funktionen f</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.simplex">Simplex-Tableau</h3>
+                        <div class="formula" data-i18n="formulas.simplex_basis">[c̄ | A | b] mit Basisvariablen</div>
+                        <div class="formula-note" data-i18n="formulas.simplex_note">Lösung linearer Programme</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.dual_prog">Duales Programm</h3>
+                        <div class="formula">max yᵀb s.t. yᵀA ≤ c</div>
+                        <div class="formula-note" data-i18n="formulas.dual_prog_note">Vertauschte Rollen von Ziel und
+                            NBs</div>
+                    </div>
+                    <div class="formula-card">
+                        <h3 data-i18n="formulas.fib_search">Fibonacci-Suche</h3>
+                        <div class="formula">Intervallunterteilung mit Fₙ</div>
+                        <div class="formula-note" data-i18n="formulas.fib_search_note">Minimierung unimodaler Funktionen
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- i18n: Language files must load before i18n.js -->
+    <script src="lang/de.js"></script>
+    <script src="lang/en.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- i18n.js must load after app.js to ensure AlgoMath object exists -->
+    <script src="modules/i18n.js"></script>
+    <script src="modules/richtext.js"></script>
+    <script src="modules/graphen.js"></script>
+    <script src="modules/gauss.js"></script>
+    <script src="exercises/data.js"></script>
+    <script src="exercises/additional.js"></script>
+    <script src="exercises/exam_prep.js"></script>
+    <script src="exercises/exercises.js"></script>
+    <script src="modules/flashcards.js"></script>
+    <script src="modules/quiz.js"></script>
+    <script src="modules/animations.js"></script>
+    <script src="media/manifest.js"></script>
+    <script src="modules/media_player.js"></script>
+    <script src="modules/kkt_trainer.js"></script>
+    <script src="modules/settings.js"></script>
+    <script src="modules/havel_hakimi.js"></script>
+    <script src="modules/mindmap.js"></script>
+    <script src="modules/matrix_trainer.js"></script>
+    <script src="modules/exam_mode.js"></script>
+    
+    <!-- Spaced Repetition & Exercise System -->
+    <script src="modules/spacedRepetition.js"></script>
+    <script src="modules/exerciseFramework.js"></script>
+    <script src="modules/graphExercises.js"></script>
+    <script src="modules/numerikExercises.js"></script>
+    <script src="modules/optimizationExercises.js"></script>
+    <script src="modules/sortingExercises.js"></script>
+</body>
+
+</html>

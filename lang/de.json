@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "language": "Deutsch",
+    "code": "de",
+    "flag": "🇩🇪"
+  },
+  
+  "nav": {
+    "dashboard": "Dashboard",
+    "discreteMath": "Diskrete Mathe",
+    "numerics": "Numerik",
+    "optimization": "Optimierung",
+    "exercises": "Übungen",
+    "flashcards": "Karten",
+    "quiz": "Quiz",
+    "kktTrainer": "KKT Trainer",
+    "formulas": "Formeln",
+    "havelHakimi": "Havel-Hakimi",
+    "mindmap": "Mindmap",
+    "settings": "Einstellungen"
+  },
+  
+  "hero": {
+    "title": "Algorithmische Mathematik",
+    "subtitle": "Interaktive Lernplattform für Informatik & Mathematik",
+    "description": "Interaktive Übungen, Visualisierungen und Schritt-für-Schritt Lösungen für deine Klausurvorbereitung."
+  },
+  
+  "stats": {
+    "topics": "Themen",
+    "exercises": "Übungen",
+    "streak": "Tage Streak"
+  },
+  
+  "sections": {
+    "learningAreas": "Lernbereiche",
+    "allCards": "Alle Karten"
+  },
+  
+  "cards": {
+    "discreteMath": {
+      "title": "Diskrete Mathematik",
+      "description": "Graphentheorie, Kombinatorik, Baumstrukturen"
+    },
+    "numerics": {
+      "title": "Numerik",
+      "description": "Gauß, LU-Zerlegung, Cholesky, Kondition"
+    },
+    "optimization": {
+      "title": "Optimierung",
+      "description": "KKT-Bedingungen & Lagrange-Multiplikatoren"
+    },
+    "exercises": {
+      "title": "Aufgabenbank",
+      "description": "Klausuraufgaben mit Lösungen"
+    },
+    "flashcards": {
+      "title": "Karteikarten",
+      "description": "Formeln & Regeln flippen"
+    },
+    "quiz": {
+      "title": "Quiz",
+      "description": "Multiple Choice testen"
+    },
+    "interactiveSimulations": {
+      "title": "Interaktive Simulationen",
+      "description": "Algorithmen Schritt-für-Schritt"
+    },
+    "mediaLibrary": {
+      "title": "Mediathek",
+      "description": "Video-Tutorials & Animationen"
+    },
+    "kktTrainer": {
+      "title": "KKT Trainer",
+      "description": "Interaktives KKT-Bedingungen Quiz"
+    },
+    "formulas": {
+      "title": "Formelsammlung",
+      "description": "Alle wichtigen Formeln auf einen Blick"
+    },
+    "havelHakimi": {
+      "title": "Havel-Hakimi",
+      "description": "Graphische Sequenzen prüfen"
+    },
+    "mindmap": {
+      "title": "Mindmap",
+      "description": "Themenübersicht visuell erkunden"
+    },
+    "matrixTrainer": {
+      "title": "Matrix Trainer",
+      "description": "LU/R, Cholesky, Determinante"
+    },
+    "trainingMode": {
+      "title": "Übungsmodus",
+      "description": "Training + Simulations + Tools"
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "description": "Theme, Schriftgröße, Zurücksetzen"
+    }
+  },
+  
+  "tags": {
+    "induction": "Induktion",
+    "probability": "Wahrscheinlichkeit",
+    "relations": "Relationen",
+    "graphs": "Graphen",
+    "trees": "Bäume",
+    "matching": "Matching",
+    "numerics": "Numerik",
+    "optimization": "Optimierung",
+    "allTopics": "Alle Themen"
+  },
+  
+  "training": {
+    "title": "Übungsmodus",
+    "yourExam": "Deine Prüfung",
+    "examLevel": "Prüfungsniveau",
+    "duration": "Dauer (Min)",
+    "targetPoints": "Zielpunkte",
+    "status": "Status",
+    "pointsNeeded": "Noch zu erreichen",
+    "points": "Punkte",
+    "strategyTips": "Lernstrategie-Tipps",
+    "timeManagement": "Zeiteinteilung in der Prüfung",
+    "quickAccess": "Schnellzugriff",
+    "startSimulation": "Prüfungssimulation starten",
+    "simulations": "Simulationen",
+    "tools": "Werkzeuge"
+  },
+  
+  "trainingTips": {
+    "tip1": "Beginne mit Themen, die du bereits verstehst – Selbstvertrauen aufbauen",
+    "tip2": "Arbeite an schwächeren Bereichen mit dem Schritt-für-Schritt Lösungen",
+    "tip3": "Nutze die Karteikarten für Formeln und Definitionen",
+    "tip4": "Mache regelmäßige Pausen (Pomodoro: 25 min Arbeit, 5 min Pause)",
+    "tip5": "Löse Aufgaben zuerst alleine, bevor du die Lösung anschaust"
+  },
+  
+  "examTips": {
+    "tip1": "Erste 5 min: Alle Aufgaben überfliegen, Schwierigkeiten einschätzen",
+    "tip2": "Leichte Aufgaben zuerst: Punkte sichern, Selbstvertrauen aufbauen",
+    "tip3": "5-Minuten-Regel: Wenn du bei einer Aufgabe nicht weiterkommst, Teilresultat hinschreiben und zur nächsten",
+    "tip4": "Letzte 10 min: Alle Antworten nochmal schnell durchlesen"
+  },
+  
+  "buttons": {
+    "back": "← Zurück",
+    "next": "Weiter →",
+    "start": "Starten",
+    "stop": "Stoppen",
+    "reset": "Zurücksetzen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "showSolution": "Lösung zeigen",
+    "hint": "Hinweis",
+    "solved": "Gelöst",
+    "shuffle": "Mischen",
+    "knew": "Gewusst!",
+    "repeat": "Nochmal lernen",
+    "randomExercise": "Zufällige Aufgabe",
+    "examSimulation": "Klausur-Simulation",
+    "startQuiz": "Quiz starten",
+    "startLearning": "Lernen starten"
+  },
+  
+  "flashcards": {
+    "title": "Karteikarten",
+    "cards": "Karten",
+    "knew": "Gewusst ✓",
+    "repeat": "Nochmal ✗",
+    "clickToFlip": "Klicken zum Umdrehen",
+    "roundComplete": "Runde geschafft!",
+    "repeatWrong": "Falsche wiederholen",
+    "newRound": "Neue Runde"
+  },
+  
+  "quiz": {
+    "title": "Quiz",
+    "topic": "Thema",
+    "count": "Anzahl",
+    "questions": "Fragen",
+    "allTopics": "Alle Themen",
+    "score": "Score",
+    "correct": "Richtig!",
+    "wrong": "Falsch. Richtig wäre",
+    "finished": "Quiz beendet!",
+    "excellent": "Ausgezeichnet! Du bist bereit!",
+    "good": "Gut gemacht! Noch ein bisschen üben!",
+    "okay": "OK, aber wiederhole die Themen nochmal.",
+    "needMore": "Mehr lernen nötig. Versuch es mit den Karteikarten!"
+  },
+  
+  "exercises": {
+    "title": "Aufgabenbank",
+    "topic": "Thema",
+    "difficulty": "Schwierigkeit",
+    "all": "Alle",
+    "easy": "Leicht",
+    "medium": "Mittel",
+    "hard": "Schwer",
+    "tasks": "Aufgaben",
+    "solved": "Gelöst",
+    "streak": "Streak",
+    "noResults": "Keine Aufgaben gefunden.",
+    "hintShown": "Hinweis angezeigt!",
+    "markedSolved": "Aufgabe als gelöst markiert!",
+    "alreadySolved": "Bereits gelöst!",
+    "solution": "Lösung",
+    "step": "Schritt",
+    "result": "Ergebnis",
+    "learningHelp": "Lernhilfe",
+    "formulas": "Wichtige Formeln",
+    "rules": "Merkregeln",
+    "mistakes": "Typische Fehler",
+    "related": "Verwandt",
+    "backToList": "Zurück zur Liste",
+    "nextExercise": "Nächste Aufgabe"
+  },
+  
+  "simulation": {
+    "title": "Klausur-Simulation",
+    "task": "Aufgabe",
+    "of": "von",
+    "previous": "← Vorherige",
+    "next": "Nächste →",
+    "end": "Simulation beenden",
+    "finished": "Simulation beendet",
+    "tasksCompleted": "Aufgaben bearbeitet",
+    "topics": "Themen",
+    "backToBank": "Zurück zur Aufgabenbank",
+    "yourSolution": "Deine Lösung hier eingeben...",
+    "timeUp": "Zeit abgelaufen!",
+    "lastTask": "Letzte Aufgabe erreicht. Simulation beenden?"
+  },
+  
+  "formulas": {
+    "title": "Formelsammlung",
+    "search": "Formel suchen...",
+    "combinatorics": "Kombinatorik & Sequenzen",
+    "probability": "Wahrscheinlichkeit",
+    "relations": "Relationen & Mengen",
+    "graphs": "Graphentheorie",
+    "linearAlgebra": "Lineare Algebra",
+    "optimization": "Optimierung"
+  },
+  
+  "settings": {
+    "title": "Einstellungen",
+    "display": "Anzeige",
+    "theme": "Farbschema",
+    "dark": "Dunkel",
+    "light": "Hell",
+    "system": "System",
+    "fontSize": "Schriftgröße",
+    "normal": "Normal",
+    "large": "Groß",
+    "larger": "Sehr groß",
+    "language": "Sprache",
+    "data": "Daten",
+    "resetProgress": "Fortschritt zurücksetzen",
+    "resetAll": "Alles zurücksetzen",
+    "resetWarning": "⚠️ Wirklich ALLES zurücksetzen?",
+    "resetDetails": "Das löscht alle gelösten Aufgaben, deinen Streak und deinen Fortschritt. Diese Aktion kann nicht rückgängig gemacht werden!",
+    "allReset": "Alles zurückgesetzt!"
+  },
+  
+  "toasts": {
+    "exerciseDone": "Übung abgeschlossen! 🎉",
+    "topicDone": "Thema abgeschlossen! 🎯",
+    "cardsShuffle": "Karten gemischt! 🔀",
+    "roundComplete": "Runde geschafft! 🎉",
+    "noMoreHints": "Keine weiteren Hinweise!",
+    "noWrongCards": "Keine falschen Karten!",
+    "quizComplete": "Quiz beendet",
+    "simulationEnd": "Simulation beendet!",
+    "sectionNotAvailable": "Bereich nicht verfügbar",
+    "noExercisesFilter": "Keine Aufgaben mit diesen Filtern!"
+  },
+  
+  "progress": {
+    "completed": "abgeschlossen",
+    "ofSolved": "von {total} gelöst"
+  },
+  
+  "common": {
+    "loading": "Laden...",
+    "error": "Fehler",
+    "success": "Erfolg",
+    "info": "Info",
+    "warning": "Warnung",
+    "yes": "Ja",
+    "no": "Nein",
+    "or": "oder"
+  }
+}
